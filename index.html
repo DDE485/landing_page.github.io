@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exklusiver Zugang - Limitiertes Angebot</title>
+    <meta name="description" content="Erhalte jetzt exklusiven Zugang mit Sonderkonditionen">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: #fff;
+        }
+        
+        /* Hero Section with Hook */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        
+        .hero-highlight {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--primary);
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .urgency-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .countdown {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .countdown-text {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .countdown-number {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+        
+        .countdown-label {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        /* Social Proof Section */
+        .social-proof {
+            background: white;
+            padding: 80px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+        
+        .author-title {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .verified-badge {
+            color: var(--success);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        /* Trust Badges */
+        .trust-section {
+            background: var(--bg-light);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .trust-badge {
+            padding: 20px 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .trust-icon {
+            font-size: 2.5rem;
+        }
+        
+        .trust-text {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .final-cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .final-cta p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .benefits-list {
+            text-align: left;
+            margin: 40px auto;
+            max-width: 500px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .benefit-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .benefit-text {
+            font-size: 1.1rem;
+        }
+        
+        .guarantee {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--success);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px auto;
+            max-width: 600px;
+        }
+        
+        .guarantee-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .guarantee-text {
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-primary {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .countdown-timer {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- KONFIGURATION: Ändere diese URL zu deinem Affiliate-Link -->
+    <script>
+        // ⚙️ HIER DEINE AFFILIATE-LINK EINFÜGEN
+        const AFFILIATE_URL = "https://example.com/affiliate-link";
+        
+        // Optional: Tracking Parameter hinzufügen
+        const TRACKING_PARAMS = "?ref=yourcode";
+        
+        // Finale URL wird automatisch zusammengesetzt
+        const FINAL_URL = AFFILIATE_URL + TRACKING_PARAMS;
+    </script>
+    
+    <!-- Hero Section mit Hook -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">✨ Limitiertes Exklusiv-Angebot</div>
+            
+            <h1>
+                Erhalte <span class="hero-highlight">sofortigen Zugang</span> zu dem Tool, das bereits 
+                <span class="hero-highlight">50.000+ Nutzer</span> transformiert hat
+            </h1>
+            
+            <p>
+                Steigere deine Produktivität um 300%, spare 15+ Stunden pro Woche und erreiche deine Ziele schneller als je zuvor
+            </p>
+            
+            <div class="cta-container">
+                <a href="#" class="cta-primary" onclick="goToAffiliate(event)">
+                    <span>Jetzt starten mit Sonderkonditionen</span>
+                    <span>→</span>
+                </a>
+                
+                <div class="urgency-text">
+                    ⚡ Nur noch wenige Plätze verfügbar im März 2026
+                </div>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-text">⏰ Exklusives Angebot endet in:</div>
+                <div class="countdown-timer">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">23</div>
+                        <div class="countdown-label">Stunden</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">59</div>
+                        <div class="countdown-label">Minuten</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">59</div>
+                        <div class="countdown-label">Sekunden</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Proof Section -->
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="section-title">Über 50.000 zufriedene Nutzer weltweit</h2>
+            <p class="section-subtitle">Schließe dich tausenden erfolgreichen Menschen an, die ihre Ziele erreicht haben</p>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Aktive Nutzer</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Zufriedenheitsrate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">⭐ Durchschnittsbewertung</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Std. gespart/Woche</div>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Dieses Tool hat meine Arbeitsweise komplett revolutioniert. Ich spare täglich mindestens 3 Stunden und bin deutlich produktiver. Absolute Empfehlung!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <div class="author-name">Sarah M.</div>
+                            <div class="author-title">Marketing Managerin</div>
+                            <div class="verified-badge">✓ Verifizierter Kunde</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Nach nur 2 Wochen habe ich bereits meine Investition zurückverdient. Die Automatisierungen sind Gold wert. Hätte ich das nur früher entdeckt!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">TK</div>
+                        <div class="author-info">
+                            <div class="author-name">Thomas K.</div>
+                            <div class="author-title">Unternehmer</div>
+                            <div class="verified-badge">✓ Verifizierter Kunde</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Einfach zu bedienen, extrem leistungsstark und der Support ist fantastisch. Genau das, wonach ich gesucht habe. Klare Kaufempfehlung!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LW</div>
+                        <div class="author-info">
+                            <div class="author-name">Lisa W.</div>
+                            <div class="author-title">Freelancerin</div>
+                            <div class="verified-badge">✓ Verifizierter Kunde</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Badges -->
+    <section class="trust-section">
+        <div class="container">
+            <h3 class="section-title" style="font-size: 2rem;">Sicher & Vertrauenswürdig</h3>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="trust-icon">🔒</div>
+                    <div class="trust-text">SSL Verschlüsselt</div>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">💳</div>
+                    <div class="trust-text">Sichere Zahlung</div>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">✓</div>
+                    <div class="trust-text">Geprüfte Qualität</div>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">🏆</div>
+                    <div class="trust-text">Award Winner 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>Bereit, deine Produktivität zu revolutionieren?</h2>
+            <p>Starte jetzt und sichere dir exklusive Sonderkonditionen</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Sofortiger Zugang nach Registrierung</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">14 Tage Geld-zurück-Garantie</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Kostenloser Premium-Support</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Lebenslange Updates inklusive</div>
+                </div>
+            </div>
+            
+            <a href="#" class="cta-primary" onclick="goToAffiliate(event)" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                <span>Jetzt loslegen - Risikofrei testen</span>
+                <span>→</span>
+            </a>
+            
+            <div class="guarantee">
+                <div class="guarantee-title">
+                    <span>🛡️</span>
+                    <span>100% Geld-zurück-Garantie</span>
+                </div>
+                <p class="guarantee-text">
+                    Wenn du innerhalb von 14 Tagen nicht zufrieden bist, erhältst du ohne Rückfragen dein Geld zurück. Kein Risiko für dich!
+                </p>
+            </div>
+            
+            <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 30px;">
+                ⚡ Limitiertes Angebot - Sichere dir jetzt deinen Platz
+            </p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Alle Rechte vorbehalten.</p>
+            <div class="footer-links">
+                <a href="#">Impressum</a>
+                <a href="#">Datenschutz</a>
+                <a href="#">AGB</a>
+                <a href="#">Kontakt</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.6; font-size: 0.85rem;">
+                Diese Seite enthält Affiliate-Links. Wenn du über diese Links kaufst, erhalten wir eine Provision ohne Mehrkosten für dich.
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // Affiliate Link Handler
+        function goToAffiliate(event) {
+            event.preventDefault();
+            
+            // Optional: Analytics Event tracken
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    'event_category': 'Affiliate',
+                    'event_label': 'CTA Click'
+                });
+            }
+            
+            // Weiterleitung zum Affiliate-Link
+            window.location.href = FINAL_URL;
+        }
+        
+        // Countdown Timer (24 Stunden ab Seitenaufruf)
+        function startCountdown() {
+            // Prüfe ob bereits ein Countdown im LocalStorage ist
+            let endTime = localStorage.getItem('countdownEnd');
+            
+            if (!endTime) {
+                // Setze neuen Countdown: 24 Stunden ab jetzt
+                endTime = new Date().getTime() + (24 * 60 * 60 * 1000);
+                localStorage.setItem('countdownEnd', endTime);
+            }
+            
+            const countdown = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+                
+                // Berechne Zeit
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // Update Display
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                // Wenn abgelaufen, setze zurück
+                if (distance < 0) {
+                    clearInterval(countdown);
+                    localStorage.removeItem('countdownEnd');
+                    // Restart countdown
+                    startCountdown();
+                }
+            }, 1000);
+        }
+        
+        // Starte Countdown wenn Seite lädt
+        startCountdown();
+        
+        // Scroll-Animationen
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Beobachte Elemente für Animationen
+            document.querySelectorAll('.stat-card, .testimonial-card, .benefit-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        // Exit Intent (optional - zeigt Popup wenn User die Seite verlassen will)
+        let exitIntentShown = false;
+        document.addEventListener('mouseout', function(e) {
+            if (!exitIntentShown && e.clientY < 0) {
+                exitIntentShown = true;
+                if (confirm('Warte! Verpasse nicht dein exklusives Angebot. Möchtest du es dir jetzt ansehen?')) {
+                    window.location.href = FINAL_URL;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
